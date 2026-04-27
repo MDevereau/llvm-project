@@ -48,6 +48,7 @@
 #include "llvm/Transforms/IPO/AlwaysInliner.h"
 #include "llvm/Transforms/IPO/Annotation2Metadata.h"
 #include "llvm/Transforms/IPO/ArgumentPromotion.h"
+#include "llvm/Transforms/IPO/ArrayRemapping.h"
 #include "llvm/Transforms/IPO/Attributor.h"
 #include "llvm/Transforms/IPO/CalledValuePropagation.h"
 #include "llvm/Transforms/IPO/ConstantMerge.h"
@@ -2136,6 +2137,8 @@ PassBuilder::buildLTODefaultPipeline(OptimizationLevel Level,
 
   // Garbage collect dead functions.
   MPM.addPass(GlobalDCEPass(/*InLTOPostLink=*/true));
+
+  MPM.addPass(ArrayRemappingPass());
 
   // If we didn't decide to inline a function, check to see if we can
   // transform it to pass arguments by value instead of by reference.

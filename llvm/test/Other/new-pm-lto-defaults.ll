@@ -85,6 +85,7 @@
 ; CHECK-O23-NEXT: Running pass: GlobalOptPass
 ; CHECK-O23-NEXT: Running pass: OpenMPOptPass
 ; CHECK-O23-NEXT: Running pass: GlobalDCEPass
+; CHECK-O23-NEXT: Running pass: ArrayRemappingPass
 ; CHECK-O23-NEXT: Running pass: ArgumentPromotionPass on (foo)
 ; CHECK-O23-NEXT: CoroSplitPass on (foo)
 ; CHECK-O23-NEXT: CoroAnnotationElidePass on (foo)
